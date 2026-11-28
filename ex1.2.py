@@ -1,24 +1,26 @@
 
-import numpy as np
 import pandas as pd
+import numpy as np
 
-data = pd.read_csv('trainingdata.csv')
+data = pd.read_csv("trainingdata.csv")
 X = np.array(data.iloc[:, :-1])
 y = np.array(data.iloc[:, -1])
 
-s = X[0].copy()
-g = [["?"] * len(s) for _ in s]
+S = X[0].copy()
+G = [['?' for _ in S] for _ in S]
 
 for i, h in enumerate(X):
-    for x in range(len(s)):
-        if y[i] == "Yes":
-            if h[x] != s[x]:
-                s[x] = '?'
-                g[x][x] = '?'
-        else:
-            g[x][x] = s[x] if h[x] != s[x] else '?'
+    if y[i] == "Yes":
+        for j in range(len(S)):
+            if S[j] != h[j]:
+                S[j] = '?'
+                G[j][j] = '?'
+    else:
+        for j in range(len(S)):
+            if S[j] != h[j]:
+                G[j][j] = S[j]
+            else:
+                G[j][j] = '?'
 
-g = [r for r in g if r != ['?'] * len(s)]
-
-print("Final Specific_h:", s, sep="\n")
-print("Final General_h:", g, sep="\n")
+print("Specific:", S)
+print("General:", G)
